@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Mono:wght@300;400;500&family=Sora:wght@300;400;500;600&display=swap');
+
+@theme {
+  --color-bg-primary: #0A0B0F;
+  --color-bg-surface: #111318;
+  --color-bg-elevated: #181B23;
+  --color-accent-gold: #F5C842;
+  --color-accent-gold-dim: #C9A22E;
+  --color-text-primary: #E8E8F0;
+  --color-text-muted: #8B8FA8;
+  --color-text-disabled: #4A4E65;
+  --color-success: #3DDC84;
+  --color-error: #FF5A5A;
+  --color-info: #4FA8FF;
+  --color-glass-border: rgba(255, 255, 255, 0.08);
+  --font-display: 'Playfair Display', serif;
+  --font-mono: 'DM Mono', monospace;
+  --font-sans: 'Sora', sans-serif;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.5; }
+}
+
+@keyframes slide-up {
+  from { transform: translateY(60px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slide-in-right {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes spin-half {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(180deg); }
+}
+
+@utility animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@utility animate-slide-up {
+  animation: slide-up 0.3s ease-out forwards;
+}
+
+@utility animate-slide-in-right {
+  animation: slide-in-right 0.3s ease-out forwards;
+}
+
+@utility animate-fade-out {
+  animation: fade-out 0.3s ease-out forwards;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #111318;
+}
+::-webkit-scrollbar-thumb {
+  background: #4A4E65;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8B8FA8;
+}
