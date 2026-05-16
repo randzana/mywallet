@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from 'react';
 import type { AppPage, ModalType, Wallet, Transaction, SalaryEntry, ExchangeRates, TransactionType, TransactionCategory, Currency } from './types';
-import { SEED_WALLETS, SEED_TRANSACTIONS, SEED_SALARIES, generateId } from './constants';
+import { generateId } from './constants';
 import { useLocalStorage, useCurrencyRates, useToast, useConverter } from './hooks';
 import { Sidebar, ToastContainer, Modal } from './components';
 import { DashboardPage } from './pages/DashboardPage';
@@ -14,10 +14,10 @@ export default function App() {
   const [currentPage, setCurrentPage] = useLocalStorage<AppPage>('vaulta-page', 'dashboard');
   const [modal, setModal] = useLocalStorage<ModalType>('vaulta-modal', null);
 
-  // ━━━ Data ━━━
-  const [wallets, setWallets] = useLocalStorage<Wallet[]>('vaulta-wallets', SEED_WALLETS);
-  const [transactions, setTransactions] = useLocalStorage<Transaction[]>('vaulta-transactions', SEED_TRANSACTIONS);
-  const [salaries, setSalaries] = useLocalStorage<SalaryEntry[]>('vaulta-salaries', SEED_SALARIES);
+  // ━━━ Data (starts empty — user adds everything) ━━━
+  const [wallets, setWallets] = useLocalStorage<Wallet[]>('vaulta-wallets', []);
+  const [transactions, setTransactions] = useLocalStorage<Transaction[]>('vaulta-transactions', []);
+  const [salaries, setSalaries] = useLocalStorage<SalaryEntry[]>('vaulta-salaries', []);
 
   // ━━━ Rates ━━━
   const ratesState = useCurrencyRates();
